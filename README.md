@@ -1,6 +1,6 @@
 # Used Car Price Intelligence
 
-A local, full-stack used car price estimation application for Indian listings. The model is genuine scikit-learn Linear Regression and trains against `data/Car details v3.csv`; it does not call an external dataset or prediction service.
+A local, full-stack used car price estimation application for Indian listings. The model is genuine scikit-learn Linear Regression and trains against `backend/data/Car details v3.csv`; it does not call an external dataset or prediction service.
 
 ## Features
 
@@ -16,7 +16,7 @@ Required columns: `name, year, selling_price, km_driven, fuel, seller_type, tran
 
 `mileage` is parsed as a numeric amount and a separate unit category (`kmpl`, `km/kg`, or `Unknown`); values are not converted across units. `engine` is parsed as CC and `max_power` as BHP. `name` is reduced to a normalized brand feature. Torque is deliberately excluded because the source combines Nm and kgm forms with inconsistent RPM notation and occasional comma/decimal layouts; a validated conversion parser is needed before using it. Feature missing values are handled within the training pipeline using median numeric imputation (with missing indicators) and most-frequent category imputation. Categories use one-hot encoding with unknown-category tolerance. Numeric inputs are standardized.
 
-Only rows where `selling_price` is missing or non-positive are excluded. Every other feature missingness remains and is imputed. Exact duplicate rows are reported in dataset management and retained; grouping by full vehicle name keeps repeated identical listings from straddling the train/test split. The source CSV remains in place. Training writes the fitted preprocessing-plus-model bundle to `backend/models/car_price.joblib` only after successful training. Uploaded, validated CSVs are stored separately as `data/uploaded_dataset.csv` and become the active training dataset.
+Only rows where `selling_price` is missing or non-positive are excluded. Every other feature missingness remains and is imputed. Exact duplicate rows are reported in dataset management and retained; grouping by full vehicle name keeps repeated identical listings from straddling the train/test split. The source CSV remains in place. Training writes the fitted preprocessing-plus-model bundle to `backend/models/car_price.joblib` only after successful training. Uploaded, validated CSVs are stored separately as `backend/data/uploaded_dataset.csv` and become the active training dataset.
 
 ## Requirements
 
