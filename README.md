@@ -50,7 +50,7 @@ Create a Render **Web Service** from this repository for the API. Set Root Direc
 
 Create a Render **Static Site** from the same repository for the frontend. Set Root Directory to `frontend`, Build Command to `npm install && npm run build`, and Publish Directory to `dist`. Set the build environment variable `VITE_API_URL` to the API's Render URL, with no trailing slash (for example, `https://your-api.onrender.com`).
 
-After the static site is deployed, set `FRONTEND_ORIGINS` on the Web Service to the static site's exact `https://...onrender.com` URL and redeploy the API. If you use a custom domain, include it in this comma-separated variable too.
+The backend's default CORS origins include the current Render frontend URL (`https://autovalue-frontend-udpv.onrender.com`) and the local development URLs. If you rename the static site or add a custom domain, set `FRONTEND_ORIGINS` on the Web Service to the comma-separated production origin(s), then redeploy the API.
 
 The free Web Service can use the checked-in CSV and can train a model during a live instance, so dataset review and prediction can be demonstrated. Free services spin down while idle and have an ephemeral filesystem: uploaded CSVs and trained models can disappear after a restart or deploy. For a showcase, open the site before presenting and avoid depending on an upload or retraining performed earlier. Persistent disks are not available on the free service.
 
