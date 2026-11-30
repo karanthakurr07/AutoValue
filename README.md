@@ -44,19 +44,15 @@ npm.cmd run dev
 
 Open `http://localhost:5173`. The API docs are at `http://127.0.0.1:8000/docs`.
 
-## Deploy on Render and Vercel
+## Deploy on Render (free showcase setup)
 
-Deploy the API as a Render **Web Service** from this repository with Root Directory `backend`, Build Command `pip install -r requirements.txt`, and Start Command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set the Health Check Path to `/api/health`.
+Create a Render **Web Service** from this repository for the API. Set Root Directory to `backend`, Build Command to `pip install -r requirements.txt`, Start Command to `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, and Health Check Path to `/api/health`.
 
-To keep uploads and trained models across service deploys, attach a Render persistent disk mounted at `/var/data`. Set these Render environment variables:
+Create a Render **Static Site** from the same repository for the frontend. Set Root Directory to `frontend`, Build Command to `npm install && npm run build`, and Publish Directory to `dist`. Set the build environment variable `VITE_API_URL` to the API's Render URL, with no trailing slash (for example, `https://your-api.onrender.com`).
 
-- `CAR_MODEL=/var/data/car_price.joblib`
-- `CAR_UPLOADED_DATASET=/var/data/uploaded_dataset.csv`
-- `FRONTEND_ORIGINS=https://your-frontend.vercel.app`
+After the static site is deployed, set `FRONTEND_ORIGINS` on the Web Service to the static site's exact `https://...onrender.com` URL and redeploy the API. If you use a custom domain, include it in this comma-separated variable too.
 
-The checked-in CSV remains the initial dataset. Once a CSV is uploaded, it becomes the active dataset and is stored on the persistent disk. Render disks are a paid feature and permit only one service instance.
-
-Deploy the frontend as a Vercel project from the same repository with Root Directory `frontend`. Set `VITE_API_URL` to the Render service origin, for example `https://your-api.onrender.com` (no trailing slash), then redeploy so the build includes the setting. Add your Vercel preview or custom domains to `FRONTEND_ORIGINS` as needed. The `backend/vercel.json` file is only relevant if deploying the API on Vercel; Render ignores it.
+The free Web Service can use the checked-in CSV and can train a model during a live instance, so dataset review and prediction can be demonstrated. Free services spin down while idle and have an ephemeral filesystem: uploaded CSVs and trained models can disappear after a restart or deploy. For a showcase, open the site before presenting and avoid depending on an upload or retraining performed earlier. Persistent disks are not available on the free service.
 
 ## Train and predict
 
