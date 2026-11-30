@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+﻿import {useEffect,useState} from 'react';
 import {NavLink} from 'react-router-dom';
 import {Activity,ArrowRight,BarChart3,CarFront,Database,Gauge,Sparkles} from 'lucide-react';
 import {req,money} from '../services/api';
@@ -32,7 +32,6 @@ export function Overview(){
       </div>
       <div className="hero-art">
         <img className="hero-photo" src="/images/hero-car.jpg" alt="Black premium sedan outside a modern building at sunset" fetchPriority="high"/>
-        <div className="floating-card"><span>Market estimate</span><b>{a?money(a.median_price):'—'}</b><small>Dataset median</small></div>
         <div className="float-chip">DATA DRIVEN <span>↗</span></div>
       </div>
     </section>
