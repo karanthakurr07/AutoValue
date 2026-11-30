@@ -15,10 +15,10 @@ from pydantic import BaseModel, Field
 
 from .ml.pipeline import TARGET, dataset_report, normalize_brand, prediction_row, train_model
 
-ROOT = Path(__file__).resolve().parents[2]
-DATASET = Path(os.getenv("CAR_DATASET", ROOT / "backend" / "data" / "Car details v3.csv"))
-ARTIFACT = Path(os.getenv("CAR_MODEL", ROOT / "backend" / "models" / "car_price.joblib"))
-UPLOADED_DATASET = ROOT / "backend" / "data" / "uploaded_dataset.csv"
+ROOT = Path(__file__).resolve().parents[1]
+DATASET = Path(os.getenv("CAR_DATASET", ROOT / "data" / "Car details v3.csv"))
+ARTIFACT = Path(os.getenv("CAR_MODEL", ROOT / "models" / "car_price.joblib"))
+UPLOADED_DATASET = ROOT / "data" / "uploaded_dataset.csv"
 
 def active_dataset() -> Path:
     return UPLOADED_DATASET if UPLOADED_DATASET.exists() else DATASET

@@ -44,6 +44,10 @@ npm.cmd run dev
 
 Open `http://localhost:5173`. The API docs are at `http://127.0.0.1:8000/docs`.
 
+## Deploy on Vercel
+
+The root `vercel.json` deploys the Vite frontend and FastAPI backend as Vercel Services. Set the Vercel project's Root Directory to the repository root so the service routing configuration is loaded. Requests under `/api` are routed to FastAPI, and the checked-in CSV is bundled with the backend service. The frontend uses the local FastAPI URL during development and same-origin `/api` requests in production; no API URL environment variable is required.
+
 ## Train and predict
 
 Open **Dataset management**, inspect the active CSV, then choose **Train model**. The app displays split sizes, excluded-row count/reason, MAE, RMSE, and R². Alternatively call:
