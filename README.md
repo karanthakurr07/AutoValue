@@ -44,9 +44,19 @@ npm.cmd run dev
 
 Open `http://localhost:5173`. The API docs are at `http://127.0.0.1:8000/docs`.
 
-## Deploy on Vercel
+## Deploy on Render and Vercel
 
-The root `vercel.json` deploys the Vite frontend and FastAPI backend as Vercel Services. Set the Vercel project's Root Directory to the repository root so the service routing configuration is loaded. Requests under `/api` are routed to FastAPI, and the checked-in CSV is bundled with the backend service. The frontend uses the local FastAPI URL during development and same-origin `/api` requests in production; no API URL environment variable is required.
+Deploy the API as a Render **Web Service** from this repository with Root Directory `backend`, Build Command `pip install -r requirements.txt`, and Start Command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set the Health Check Path to `/api/health`.
+
+To keep uploads and trained models across service deploys, attach a Render persistent disk mounted at `/var/data`. Set these Render environment variables:
+
+- `CAR_MODEL=/var/data/car_price.joblib`
+- `CAR_UPLOADED_DATASET=/var/data/uploaded_dataset.csv`
+- `FRONTEND_ORIGINS=https://your-frontend.vercel.app`
+
+The checked-in CSV remains the initial dataset. Once a CSV is uploaded, it becomes the active dataset and is stored on the persistent disk. Render disks are a paid feature and permit only one service instance.
+
+Deploy the frontend as a Vercel project from the same repository with Root Directory `frontend`. Set `VITE_API_URL` to the Render service origin, for example `https://your-api.onrender.com` (no trailing slash), then redeploy so the build includes the setting. Add your Vercel preview or custom domains to `FRONTEND_ORIGINS` as needed. The `backend/vercel.json` file is only relevant if deploying the API on Vercel; Render ignores it.
 
 ## Train and predict
 

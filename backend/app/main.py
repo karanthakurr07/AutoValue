@@ -18,13 +18,14 @@ from .ml.pipeline import TARGET, dataset_report, normalize_brand, prediction_row
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = Path(os.getenv("CAR_DATASET", ROOT / "data" / "Car details v3.csv"))
 ARTIFACT = Path(os.getenv("CAR_MODEL", ROOT / "models" / "car_price.joblib"))
-UPLOADED_DATASET = ROOT / "data" / "uploaded_dataset.csv"
+UPLOADED_DATASET = Path(os.getenv("CAR_UPLOADED_DATASET", ROOT / "data" / "uploaded_dataset.csv"))
 
 def active_dataset() -> Path:
     return UPLOADED_DATASET if UPLOADED_DATASET.exists() else DATASET
 app = FastAPI(title="Used Car Price Intelligence API", version="1.0.0")
 logger = logging.getLogger(__name__)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+frontend_origins = [origin.strip() for origin in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=frontend_origins, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 
 class PredictionInput(BaseModel):
