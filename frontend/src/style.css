@@ -16,3 +16,30 @@
 .showcase-section .vehicle-photo{background:#f1f3f6}.vehicle-photo img{object-fit:contain;padding:8px}.gallery-grid figure{background:#f0f2f5}.gallery-grid figure:not(:has(img[src$="interior.jpg"])) img{object-fit:contain;padding:10px}.gallery-grid figure:has(img[src$="interior.jpg"]) img{object-fit:cover}.gallery-grid figcaption{background:linear-gradient(0deg,#0b1726bd,transparent)}
 @media(max-width:1050px){.hero-text{padding:38px 30px}.hero,.hero-art{min-height:370px}.hero-photo{max-height:340px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero-text{padding:30px 24px 13px}.hero-art{min-height:250px}.hero-photo{max-height:250px;width:100%;padding:8px}.hero-art .floating-card{left:5%;bottom:13px}.hero-art .float-chip{top:13px}.gallery-grid figure:not(:has(img[src$="interior.jpg"])) img{padding:7px}}
+
+/* Application-wide finish */
+:root{color:#17263a;background:#f5f7fa;font-feature-settings:"ss01" on;--ink:#17263a;--muted:#77869a;--line:#e6ebf1;--blue:#2868c7;--surface:#fff}
+body{background:linear-gradient(180deg,#f8f9fb 0%,#f4f6f9 100%);-webkit-font-smoothing:antialiased}
+::selection{background:#dceaff;color:#183e72}
+:focus-visible{outline:3px solid #8eb8f2;outline-offset:2px}
+.sidebar{padding:27px 17px 20px;background:#fbfcfd;border-color:#e5eaf0}
+.brand{padding-bottom:34px}.brandicon{box-shadow:0 4px 12px #347ce21a}
+.sidebar nav{gap:4px}.sidebar nav a{padding:11px 12px;border-radius:9px;transition:background .16s,color .16s,transform .16s}
+.sidebar nav a:hover{transform:translateX(2px)}.sidebar nav a.active{box-shadow:inset 2px 0 #347ce2}
+.topbar{height:70px;padding-inline:clamp(18px,3.3vw,48px);background:#ffffffed;backdrop-filter:blur(14px)}
+.content{padding:clamp(24px,3vw,42px) clamp(18px,3.3vw,48px) 24px}
+.title{margin-bottom:29px}.title h1{font-size:clamp(24px,2.2vw,30px);letter-spacing:-1.15px}.title p{max-width:690px;line-height:1.65}
+.panel,.stat,.vehicle-card,.feature-bento{border-color:#e7ecf2;box-shadow:0 2px 7px #172b4305}
+.panel{border-radius:12px}.stat{border-radius:12px;padding:18px}.stat strong{letter-spacing:-.8px}.stats{gap:14px}
+.hero{border-radius:16px;box-shadow:0 12px 30px #20354e0a}.hero-text{padding:clamp(30px,4vw,52px)}.hero h1{letter-spacing:-2.9px}.hero-art{background:#eef1f4}.hero-photo{padding:8px}.hero-art .floating-card{border-radius:11px;box-shadow:0 12px 30px #172b431c}
+.btn{border-radius:8px;min-height:42px;padding-inline:16px;transition:transform .16s,box-shadow .16s,background .16s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #1c355215}.btn:active{transform:translateY(0)}.btn:disabled{transform:none;box-shadow:none}
+.formpanel{padding-inline:clamp(16px,2vw,25px)}.formgroup{padding-block:23px}.fields{gap:16px}.field>span{font-size:11px}.field input,.field select{height:42px;border-radius:8px;padding-inline:12px;font-size:12px;color:#273b54}.field input::placeholder{color:#a2adba}
+.resultcard{border-radius:13px;padding:23px;background:linear-gradient(145deg,#182d49,#12243b)}.resultcard h2{font-size:clamp(30px,3vw,38px);letter-spacing:-1.5px}.priceplaceholder{font-size:34px}.resultbadge{border-radius:7px}
+.chartpanel{padding:22px}.chart{margin-top:25px}.chart .recharts-text{fill:#8391a3;font-family:'DM Sans',sans-serif;font-size:11px}.chart .recharts-tooltip-wrapper .recharts-default-tooltip{border:1px solid #e4eaf1!important;border-radius:9px!important;box-shadow:0 8px 24px #21385316!important}
+.empty{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}.empty p{max-width:440px;line-height:1.6}
+.error{border:1px solid #f3d5d0;border-radius:9px;line-height:1.55}.upload{border-radius:10px;transition:background .16s,border-color .16s}.upload:hover{background:#f2f7ff;border-color:#83aee8}
+.vehicle-card{border-radius:12px}.feature-bento{border-radius:13px}.gallery-grid figure{border-radius:11px}.trust-banner{border-radius:14px}
+.content>footer{font-size:11px;line-height:1.6}
+@media(max-width:1050px){.content{padding-inline:24px}.hero-text{padding:34px 30px}}
+@media(max-width:760px){.topbar{height:62px}.content{padding:23px 16px 18px}.title{margin-bottom:22px}.title h1{font-size:25px}.hero{border-radius:13px}.hero-text{padding:27px 22px 12px}.hero h1{font-size:clamp(36px,10vw,44px)}.stats{gap:10px}.stat{padding:13px}.stathead{font-size:9px}.stat strong{font-size:18px}.panel{border-radius:11px}.chartpanel{padding:16px}.formactions{flex-wrap:wrap}.formactions .btn{flex:1}.resultcard{padding:19px}.vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vehicle-info h3{line-height:1.4}}
+@media(max-width:480px){.crumb{font-size:11px}.topright .avatar{display:none}.vehicle-grid{grid-template-columns:1fr}.vehicle-photo{aspect-ratio:16/8}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.datasetstats{gap:8px}.missinggrid{grid-template-columns:1fr}.coef{grid-template-columns:minmax(100px,1fr) 1.2fr 70px}.about-trust{grid-template-columns:1fr}.about-trust img{height:165px}.formactions .btn{flex-basis:100%}}
